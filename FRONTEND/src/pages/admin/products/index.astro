@@ -1,0 +1,114 @@
+---
+import AdminLayout from "../../../layouts/adminLayout.astro";
+
+const resp = await fetch("http://localhost:3000/products");
+const products = await resp.json();
+---
+
+<AdminLayout title="Kelola Produk">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-2xl font-bold text-slate-900">Kelola Produk</h1>
+        <a
+            href="/admin/products/create"
+            class="bg-pink-600 text-white px-6 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-pink-700 transition-colors shadow-lg shadow-pink-600/20"
+        >
+            + Tambah Produk
+        </a>
+    </div>
+
+    <div
+        class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+    >
+        <table class="w-full text-left text-sm text-slate-600">
+            <thead
+                class="bg-slate-50 text-slate-900 font-bold uppercase tracking-wider text-xs border-b border-gray-100"
+            >
+                <tr>
+                    <th class="px-6 py-4">Produk</th>
+                    <th class="px-6 py-4">Kategori</th>
+                    <th class="px-6 py-4">Harga</th>
+                    <th class="px-6 py-4">Stok</th>
+                    <th class="px-6 py-4 text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+                {
+                    products.map((p: any) => (
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded bg-gray-100 flex-shrink-0 overflow-hidden">
+                                        <div class="w-full h-full bg-pink-100 flex items-center justify-center text-[10px] text-pink-400 font-bold">
+                                            {p.CATEGORY_ID}
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-slate-900">
+                                        {p.PRODUCT_NAME}
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 capitalize">
+                                {p.CATEGORY_ID}
+                            </td>
+                            <td class="px-6 py-4">
+                                Rp {p.PRICE?.toLocaleString("id-ID")}
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class={`px-2 py-1 rounded-full text-xs font-bold ${p.STOCK > 10 ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
+                                >
+                                    {p.STOCK} pcs
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <a
+                                    href={`/admin/products/edit/${p.PRODUCT_ID}`}
+                                    class="text-slate-900 hover:text-blue-600 mx-2"
+                                >
+                                    Edit
+                                </a>
+                                <button
+                                    class="text-red-600 hover:text-red-800 mx-2 delete-btn"
+                                    data-id={p.PRODUCT_ID}
+                                >
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    ))
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <script is:inline>
+        document.querySelectorAll(".delete-btn").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+                const id = btn.getAttribute("data-id");
+                if (confirm("Apakah Anda yakin ingin menghapus produk ini?")) {
+                    try {
+                        const response = await fetch(
+                            `http://localhost:3000/products/${id}`,
+                            {
+                                method: "DELETE",
+                            },
+                        );
+                        const result = await response.json();
+                        if (response.ok) {
+                            alert(result.message || "Produk berhasil dihapus");
+                            window.location.reload();
+                        } else {
+                            alert(
+                                "Gagal menghapus produk: " +
+                                    (result.error || "Unknown error"),
+                            );
+                        }
+                    } catch (error) {
+                        console.error("Error:", error);
+                        alert("Terjadi kesalahan saat menghubungi server");
+                    }
+                }
+            });
+        });
+    </script>
+</AdminLayout>

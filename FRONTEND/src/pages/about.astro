@@ -1,0 +1,370 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+import about1 from "../assets/about1.png";
+import about3 from "../assets/about3.png";
+import about4 from "../assets/about4.png";
+import about5 from "../assets/about5.png";
+---
+
+<MainLayout title="About Us - Skinfinity" activePath="/about">
+    <div class="about-page">
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="team-grid">
+                <!-- Member 1: UI/UX -->
+                <div class="team-card">
+                    <div class="card-content">
+                        <h3 class="member-name">Muhammad Irhash Syahid</h3>
+                        <p class="member-nim">24090131</p>
+                        <p class="member-role">UI/UX Designer</p>
+                        <div class="profile-circle"></div>
+                    </div>
+                </div>
+
+                <!-- Member 2: Backend -->
+                <div class="team-card">
+                    <div class="card-content">
+                        <h3 class="member-name">Sarah Nur Amalia</h3>
+                        <p class="member-nim">24090129</p>
+                        <p class="member-role">Backend Developer</p>
+                        <div class="profile-circle"></div>
+                    </div>
+                </div>
+
+                <!-- Member 3: Frontend -->
+                <div class="team-card">
+                    <div class="card-content">
+                        <h3 class="member-name">Lisza Indana Zulfa</h3>
+                        <p class="member-nim">24090130</p>
+                        <p class="member-role">Frontend Developer</p>
+                        <div class="profile-circle"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <Image src={about1} alt="About Hero" class="full-img" />
+        </section>
+
+        <!-- Rules Section -->
+        <section class="rules-section">
+            <div class="rules-container">
+                <div class="rules-text-left">
+                    <div class="paint-tag">PAINT</div>
+                    <h1>YOUR OWN RULES</h1>
+                </div>
+                <div class="rules-content-right">
+                    <p>
+                        Bayangkan sebuah dunia tanpa batasan, di mana segalanya
+                        adalah kanvas dan setiap pilihan adalah warna baru.
+                        Setiap kita terlahir dalam etika bahwa cantik itu harus
+                        seperti ini dan begini. Namun, bukankah pelangi indah
+                        karena warnanya yang beragam? Begitu mendefinisikan
+                        kembali arti pesona. Kecantikan adalah tentang keunikan
+                        tanpa kata, tentang bagaimana kamu menunjukkan pada
+                        dunia siapa dirimu hari ini. Jangan takut untuk
+                        bereksperimen, jangan ragu untuk tampil mencolok, dan
+                        jangan pernah meminta izin untuk menjadi luar biasa. Di
+                        sini, tidak ada benar atau salah - yang ada hanyalah
+                        kebebasan untuk berekspresi. Biarkan kecantikanmu
+                        menjadi bahasa universal yang menginspirasi setiap
+                        pasang mata yang melihat.
+                    </p>
+                    <div class="tagline">
+                        UNLEASH YOUR INNER GLOW, RULE YOUR OWN WORLD
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Display Section (about3) -->
+        <section class="display-section">
+            <Image src={about3} alt="Display" class="full-img" />
+        </section>
+
+        <!-- Focus Section (about4) -->
+        <section class="focus-section">
+            <Image src={about4} alt="Focus" class="full-img" />
+        </section>
+
+        <!-- Help Section (about5) -->
+        <section class="help-section">
+            <div class="help-container">
+                <div class="help-image">
+                    <Image src={about5} alt="Model" class="model-img" />
+                </div>
+                <div class="help-content">
+                    <div class="help-title">
+                        <h2>BUTUH BANTUAN?</h2>
+                        <div class="title-line"></div>
+                    </div>
+                    <p>
+                        Konsultasi kecantikan kami siap menjawab setiap
+                        pertanyaan Anda. Hubungi kami dengan menekan tombol di
+                        bawah dan kami akan merespons sesegera mungkin.
+                    </p>
+                    <a href="#" class="location-link">VIEW LOCATION STORE</a>
+                    <a href="/contact" class="btn-contact">CONTACT US</a>
+                </div>
+            </div>
+        </section>
+    </div>
+</MainLayout>
+
+<style>
+    .about-page {
+        background-color: #fff;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .full-img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Team Section */
+    .team-section {
+        padding: 4rem 5%;
+        background-color: #fce7f3; /* Matches Help Section background */
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .team-card {
+        background-color: #fff;
+        border: 2px solid #f472b6; /* Matches Title Line pink */
+        border-radius: 2rem; /* Rounded corners */
+        padding: 3rem 1.5rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+    }
+
+    .team-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .member-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin: 0 0 0.5rem;
+        color: #000;
+        text-transform: capitalize;
+    }
+
+    .member-nim {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: #333;
+    }
+
+    .member-role {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin: 0 0 2rem;
+        color: #000;
+    }
+
+    .profile-circle {
+        width: 120px;
+        height: 120px;
+        background-color: #e5e5e5; /* Light gray placeholder */
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Rules Section */
+    .rules-section {
+        padding: 0 10% 4rem; /* Remove top padding to bring content closer */
+        background-color: #fce7f3; /* Light pink background */
+        position: relative;
+    }
+
+    .rules-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 4rem;
+        align-items: flex-start;
+    }
+
+    .rules-text-left {
+        flex: 1;
+        margin-top: -3.5rem; /* Pull the text block up to overlap the image */
+        position: relative;
+        z-index: 10; /* Ensure it sits on top of the image */
+    }
+
+    .paint-tag {
+        background-color: #000;
+        color: #f472b6; /* Pink text matching theme */
+        display: inline-block;
+        padding: 1rem 2rem;
+        font-weight: 800;
+        font-size: 3.5rem;
+        margin-bottom: 0px;
+        letter-spacing: 0.1em;
+        line-height: 1;
+    }
+
+    .rules-text-left h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 0.9;
+        margin: 0;
+        letter-spacing: -0.02em;
+        color: #000;
+        text-transform: uppercase;
+        padding-left: 0.2rem; /* Align visually with the box */
+    }
+
+    .rules-content-right {
+        flex: 1.2;
+        padding-top: 1rem;
+    }
+
+    .rules-content-right p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: #333;
+        margin-bottom: 3rem;
+        text-align: justify;
+    }
+
+    .tagline {
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: #000;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-align: right;
+    }
+
+    /* Display Section */
+    .display-section {
+        width: 100%;
+    }
+
+    /* Focus Section */
+    .focus-section {
+        width: 100%;
+    }
+
+    /* Help Section */
+    .help-section {
+        background-color: #fff;
+        padding: 0;
+    }
+
+    .help-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+    }
+
+    .help-image {
+        width: 100%;
+    }
+
+    .model-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .help-content {
+        background-color: #fce7f3; /* Light pink from reference */
+        padding: 6rem 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .help-title {
+        margin-bottom: 2rem;
+    }
+
+    .help-title h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 0;
+        color: #666; /* Gray-ish as in reference */
+        letter-spacing: 0.05em;
+    }
+
+    .title-line {
+        width: 100%;
+        height: 8px;
+        background-color: #f472b6; /* Bright pink line */
+        margin-top: 0.5rem;
+    }
+
+    .help-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: #444;
+        margin-bottom: 1.5rem;
+        max-width: 400px;
+    }
+
+    .location-link {
+        color: #000;
+        font-weight: 800;
+        text-decoration: underline;
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+        display: inline-block;
+    }
+
+    .btn-contact {
+        background-color: #000;
+        color: #fff;
+        padding: 1rem 2rem;
+        text-align: center;
+        font-weight: 800;
+        text-decoration: none;
+        width: 100%;
+        max-width: 400px;
+        transition: opacity 0.3s;
+    }
+
+    .btn-contact:hover {
+        opacity: 0.8;
+    }
+
+    @media (max-width: 1024px) {
+        .rules-container {
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .help-container {
+            grid-template-columns: 1fr;
+        }
+        .help-content {
+            padding: 4rem 2rem;
+        }
+    }
+</style>

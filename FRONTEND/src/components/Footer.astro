@@ -1,0 +1,196 @@
+---
+import { Image } from "astro:assets";
+import logoImage from "../assets/Logo.png";
+---
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- About SKINFINITY -->
+            <div class="footer-col">
+                <h4>About SKINFINITY</h4>
+                <p>
+                    SKINFINITY Cosmetics is a professional cosmetics with
+                    complete range of colors, textures, and functions for each
+                    product categories.
+                </p>
+            </div>
+
+            <!-- Help -->
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">My Orders</a></li>
+                    <li><a href="#">Return-Exchange</a></li>
+                    <li><a href="#">Payment</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Return Product</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Link -->
+            <div class="footer-col">
+                <h4>Quick Link</h4>
+                <ul>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact us</a></li>
+                    <li><a href="/store">Store Location</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="YouTube">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            ><path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                            ></path></svg
+                        >
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><rect
+                                x="2"
+                                y="2"
+                                width="20"
+                                height="20"
+                                rx="5"
+                                ry="5"></rect><path
+                                d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                            ></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"
+                            ></line></svg
+                        >
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            ><path
+                                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                            ></path></svg
+                        >
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SKINFINITY. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: #000;
+        padding: 5rem 0 2rem;
+        color: white;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 4rem;
+    }
+
+    .footer-col:not(:first-child) {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-col h4 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-transform: capitalize;
+        letter-spacing: 0.05em;
+    }
+
+    .footer-col p {
+        color: #94a3b8;
+        line-height: 1.6;
+        font-size: 0.85rem;
+        max-width: 250px;
+    }
+
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-col ul li {
+        margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul li a {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+        color: #f472b6;
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .social-icons a {
+        color: #fff;
+        transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+        color: #f472b6;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom p {
+        color: #475569;
+        font-size: 0.75rem;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .footer-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
